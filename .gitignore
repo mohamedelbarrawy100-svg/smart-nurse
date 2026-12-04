@@ -1,0 +1,21 @@
+.dart_tool/
+.packages
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+local.properties
+*.iml
+.idea/
+
+# secrets
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Node.js backend
+backend/node_modules/
+backend/dist/
+backend/coverage/
+backend/.env
