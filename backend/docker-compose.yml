@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: smartnurse-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: smartnurse
+      POSTGRES_PASSWORD: change_me
+      POSTGRES_DB: smartnurse
+    ports:
+      - "5432:5432"
+    volumes:
+      - smartnurse_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartnurse -d smartnurse"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  smartnurse_pgdata:
